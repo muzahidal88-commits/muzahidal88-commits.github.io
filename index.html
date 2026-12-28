@@ -77,7 +77,46 @@ html[data-motion=off] .orbit-scene *,html[data-motion=off] .orbit-scene::before{
 .editor-actions .publish-btn{background:#16754f;color:white;border:1px solid #16754f}
 .editor-actions .publish-btn:hover{background:#0e6140}
 @media(max-width:680px){.auth-card{padding:20px;border-radius:16px}.auth-heading h2{font-size:24px}.auth-overlay{padding:12px}}
-</style></head><body>
+</style><style id="am-wide-layout-live-v1">
+/* Wide portfolio layout: 96% width on desktop, small responsive gutters. */
+@media screen {
+  :root { --am-outer-gutter: 2vw; }
+  .wrap, .top .wrap, main#main.wrap, footer .wrap {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    padding-inline: var(--am-outer-gutter) !important;
+  }
+  #view, #view > .page {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+  }
+  #view > .page:has(> .hero) { padding-top: 0 !important; }
+  #view > .page > .hero {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+  }
+  @media (min-width: 981px) {
+    #view > .page > .hero {
+      min-height: max(560px, calc(100vh - 94px));
+      min-height: max(560px, calc(100svh - 94px));
+      padding: clamp(40px, 4vw, 66px) clamp(40px, 4.5vw, 86px);
+      gap: clamp(25px, 3vw, 60px);
+    }
+  }
+  @media (max-width: 680px) {
+    :root { --am-outer-gutter: 12px; }
+    #view > .page > .hero { border-radius: 16px !important; }
+  }
+}
+</style>
+</head><body>
 <header class="top"><div class="wrap"><div class="brand"><button id="am-logo" class="brand-logo" type="button" aria-label="AM — press three times to open local editor" title="AM · triple press to edit">AM</button><a id="brand-name" href="#home">Al Muzahid</a></div><nav class="nav" id="nav" aria-label="Main navigation"></nav><div class="top-actions"><button type="button" class="theme" id="theme" aria-label="Switch theme">☾</button><button type="button" class="menu" id="menu" aria-controls="nav" aria-expanded="false">Menu</button></div></div></header>
 <main class="wrap" id="main"><div id="view"></div></main><footer><div class="wrap"><span id="footer-text"></span><div class="mini-links"><a href="#contact">Contact</a><a href="#home">Back to home ↑</a></div></div></footer>
 <div id="token-gate" class="auth-overlay" hidden="" role="dialog" aria-modal="true" aria-labelledby="auth-title">
